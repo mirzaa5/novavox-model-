@@ -1,0 +1,16 @@
+# Copy this file to .env and fill in your API keys
+
+# Google Gemini API Key (Required)
+# Get it from: https://makersuite.google.com/app/apikey
+GOOGLE_API_KEY=your_google_api_key_here
+
+# Cohere API Key (Required for re-ranking)
+# Get it from: https://dashboard.cohere.ai/api-keys
+COHERE_API_KEY=your_cohere_api_key_here
+
+# LangSmith (Optional - for debugging/tracing)
+# Get it from: https://smith.langchain.com/
+LANGCHAIN_TRACING_V2=false
+LANGCHAIN_API_KEY=your_langsmith_api_key_here
+LANGCHAIN_PROJECT=medical-agent
+

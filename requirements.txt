@@ -1,0 +1,29 @@
+# Core Framework
+streamlit>=1.28.0
+python-dotenv>=1.0.0
+
+# LangChain Core
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-community>=0.0.20
+langgraph>=0.0.20
+langchainhub>=0.1.14
+langsmith>=0.0.66
+
+# LangChain Integrations
+langchain-google-genai>=1.0.0
+langchain-cohere>=0.1.0
+langchain-text-splitters>=0.0.1
+
+# Vector Store & Embeddings
+faiss-cpu>=1.7.4
+
+# Document Processing
+pypdf>=3.17.0
+Pillow>=10.0.0
+
+# Web Search (use only duckduckgo-search, not ddgs)
+duckduckgo-search>=4.0.0
+
+# Cohere SDK (required for langchain-cohere)
+cohere>=5.0.0

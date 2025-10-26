@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  medical-agent:
+    build: .
+    container_name: medical-agent-app
+    ports:
+      - "8501:8501"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - COHERE_API_KEY=${COHERE_API_KEY}
+      - LANGCHAIN_TRACING_V2=${LANGCHAIN_TRACING_V2:-false}
+      - LANGCHAIN_API_KEY=${LANGCHAIN_API_KEY:-}
+      - LANGCHAIN_PROJECT=${LANGCHAIN_PROJECT:-medical-agent}
+    volumes:
+      # Mount data directories to persist data
+      - ./data:/app/data
+      - ./faiss_index:/app/faiss_index
+      # Optional: mount .env file
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: ngrok service for public access
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: medical-agent-ngrok
+    command:
+      - "http"
+      - "medical-agent:8501"
+      - "--authtoken=${NGROK_AUTHTOKEN}"
+      - "--log=stdout"
+    ports:
+      - "4040:4040"  # ngrok web interface
+    depends_on:
+      - medical-agent
+    restart: unless-stopped
+    profiles:
+      - with-ngrok  # Only start when explicitly specified
+
+volumes:
+  data:
+  faiss_index:
+

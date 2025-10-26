@@ -1,0 +1,178 @@
+========================================================================
+                MEDICAL AGENT - START HERE
+========================================================================
+
+Follow these steps EXACTLY in order. Copy and paste each command.
+
+========================================================================
+STEP 1: Check if Python is installed
+========================================================================
+
+Run this command:
+    python --version
+
+If you get an error OR version is less than 3.9:
+    1. Go to: https://www.python.org/downloads/
+    2. Download Python 3.9 or higher
+    3. During installation, CHECK "Add Python to PATH"
+    4. Restart your terminal
+    5. Run: python --version (should work now)
+
+========================================================================
+STEP 2: Install all packages (CLEAN INSTALL)
+========================================================================
+
+Run these commands ONE BY ONE:
+
+    pip uninstall -y langchain langchain-cohere cohere duckduckgo-search ddgs langchain-community
+
+    pip install -r requirements.txt
+
+Wait for installation to complete. Should take 2-5 minutes.
+
+========================================================================
+STEP 3: Get API Keys
+========================================================================
+
+A. Google Gemini API (REQUIRED):
+   1. Go to: https://makersuite.google.com/app/apikey
+   2. Sign in with Google
+   3. Click "Create API Key"
+   4. COPY the key
+
+B. Cohere API (RECOMMENDED):
+   1. Go to: https://dashboard.cohere.ai/api-keys
+   2. Sign up (free)
+   3. COPY the API key
+
+========================================================================
+STEP 4: Create .env file
+========================================================================
+
+Windows:
+    copy env_template.txt .env
+    notepad .env
+
+Linux/Mac:
+    cp env_template.txt .env
+    nano .env
+
+Now PASTE your API keys into the file:
+    GOOGLE_API_KEY=paste_your_google_key_here
+    COHERE_API_KEY=paste_your_cohere_key_here
+
+Save and close.
+
+========================================================================
+STEP 5: Add PDF files (if you have medical PDFs to search)
+========================================================================
+
+Place your PDF files in the data/raw/ folder.
+
+If you don't have any, you can skip this - the app will still work
+for web search and image analysis.
+
+========================================================================
+STEP 6: Create Vector Database (if you added PDFs)
+========================================================================
+
+Run:
+    python ingest.py
+
+Wait for completion. Should say:
+    "--- SUCCESS ---"
+    "Vector database created and saved to 'faiss_index'."
+
+If you didn't add PDFs, skip this step.
+
+========================================================================
+STEP 7: Test Installation (RECOMMENDED)
+========================================================================
+
+Run:
+    python test_installation.py
+
+This will check everything is working. Fix any errors it reports.
+
+========================================================================
+STEP 8: Start the App
+========================================================================
+
+Windows:
+    run_app.bat
+
+Linux/Mac or Manual:
+    streamlit run app.py
+
+The app should open in your browser at: http://localhost:8501
+
+========================================================================
+TROUBLESHOOTING
+========================================================================
+
+Problem: "Python not found"
+Solution: Install Python and add to PATH (see Step 1)
+
+Problem: "pip not found"
+Solution: Same as above
+
+Problem: "ModuleNotFoundError"
+Solution: Run: pip install -r requirements.txt
+
+Problem: "GOOGLE_API_KEY not found"
+Solution: Check .env file exists and has your key (Step 4)
+
+Problem: "FAISS index not found"
+Solution: Run: python ingest.py (Step 6)
+
+Problem: "Cannot import langchain_cohere"
+Solution: Run: pip install langchain-cohere cohere
+
+For more help: See TROUBLESHOOTING.md
+
+========================================================================
+QUICK REFERENCE
+========================================================================
+
+Files you created/modified:
+    .env                    (Your API keys - DO NOT SHARE)
+    faiss_index/            (Vector database - created by ingest.py)
+
+Files to read:
+    QUICK_START.md          (Quick reference guide)
+    SETUP_GUIDE.md          (Detailed setup instructions)
+    TROUBLESHOOTING.md      (Common problems and solutions)
+    README.md               (Full documentation)
+    FIXES_APPLIED.md        (What was fixed)
+
+Scripts:
+    install.bat             (Windows: Install everything)
+    run_app.bat            (Windows: Run the app)
+    install.py             (Python: Install everything)
+    test_installation.py   (Test your setup)
+    ingest.py              (Create vector database)
+    app.py                 (Main application)
+
+========================================================================
+USAGE
+========================================================================
+
+Once the app is running:
+
+1. Type a question: "What are symptoms of diabetes?"
+2. Upload an image: Click "Upload" → select medical image → ask about it
+3. Search your PDFs: Ask about content in your uploaded PDFs
+4. Web search: Ask general medical questions
+
+========================================================================
+DONE!
+========================================================================
+
+If you followed all steps above, your app should be running!
+
+Open http://localhost:8501 in your browser.
+
+For detailed help: README.md, SETUP_GUIDE.md, TROUBLESHOOTING.md
+
+========================================================================
+
